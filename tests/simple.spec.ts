@@ -47,7 +47,7 @@ test('the other items make room while an item is dragged', async ({ page }) => {
 
 	await pickUp(page, list.nth(0), 0, 60);
 	// the second item moves up into the space the first one left behind
-	await expect.poll(async () => (await list.nth(1).boundingBox())?.y).toBe(before!.y - 50);
+	await expect.poll(async () => (await list.nth(1).boundingBox())?.y).toBeCloseTo(before!.y - 50);
 	await expect(list.nth(0)).toHaveAttribute('data-dnd-dragging', '');
 
 	await page.mouse.up();

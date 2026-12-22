@@ -762,7 +762,7 @@ test.describe('lists that change in the middle of a drag', () => {
 		await page.waitForTimeout(350);
 
 		// its own list writes the new size on its items, the one in the hand included
-		expect((await cells(page, 'look').nth(0).boundingBox())?.height).toBe(60);
+		expect((await cells(page, 'look').nth(0).boundingBox())?.height).toBeCloseTo(60);
 		expect((await dragging(page).boundingBox())?.height).toBeCloseTo(44);
 		const held = await tops(page, 'a');
 

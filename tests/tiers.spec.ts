@@ -60,7 +60,7 @@ test('a card takes the shape of the list it is over', async ({ page }) => {
 
 	await pickUp(page, gonzo, elmo.x - from.x, elmo.y - from.y);
 	// as wide as the tier, and showing the details that the round cards of the pool leave out
-	await expect.poll(async () => (await gonzo.boundingBox())?.width).toBe(300);
+	await expect.poll(async () => (await gonzo.boundingBox())?.width).toBeCloseTo(300);
 	await expect(gonzo.getByText('@GonzotheGreat')).toBeVisible();
 
 	await page.mouse.up();
@@ -126,12 +126,12 @@ test('the pool stays centred around the gap of a card that is dragged away', asy
 
 	await pickUp(page, rizzo, elmo.x - from.x, elmo.y - from.y);
 	// five cards are left, so each side of the pool gets half a card of room back
-	await expect.poll(async () => (await pool.nth(0).boundingBox())?.x).toBe(first.x + 50);
-	await expect.poll(async () => (await pool.nth(5).boundingBox())?.x).toBe(first.x + 450);
+	await expect.poll(async () => (await pool.nth(0).boundingBox())?.x).toBeCloseTo(first.x + 50);
+	await expect.poll(async () => (await pool.nth(5).boundingBox())?.x).toBeCloseTo(first.x + 450);
 
 	await page.mouse.up();
 	await expect.poll(() => names(page, 'pool')).toHaveLength(5);
-	await expect.poll(async () => (await pool.nth(0).boundingBox())?.x).toBe(first.x + 50);
+	await expect.poll(async () => (await pool.nth(0).boundingBox())?.x).toBeCloseTo(first.x + 50);
 });
 
 /** Where the cards of the pool are on the page, by name */

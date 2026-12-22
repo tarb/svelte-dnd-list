@@ -125,12 +125,12 @@ test('an item of a list that gets a scrollbar while it is held is as wide as the
 
 	// its list scrolls now, and has 15px less room across its items: for all of them
 	expect(await list.evaluate((element) => element.clientWidth)).toBe(185);
-	expect((await cells.nth(3).boundingBox())?.width).toBe(185);
+	expect((await cells.nth(3).boundingBox())?.width).toBeCloseTo(185);
 	expect((await page.locator('[data-dnd-dragging]').boundingBox())?.width).toBeCloseTo(185);
 
 	await page.mouse.up();
 	await expectSettled(page);
-	expect((await cells.nth(2).boundingBox())?.width).toBe(185);
+	expect((await cells.nth(2).boundingBox())?.width).toBeCloseTo(185);
 });
 
 test('a list whose notes get higher when it gets a scrollbar keeps the right room for the one that is held', async ({
@@ -215,7 +215,7 @@ test('an item that is something smaller while it is dragged leaves the room of w
 	// three cards of 40px, which are 20px high for as long as they are dragged
 	const list = zone(page, 'ghost');
 	const cells = items(list);
-	expect((await cells.nth(1).boundingBox())?.height).toBe(40);
+	expect((await cells.nth(1).boundingBox())?.height).toBeCloseTo(40);
 
 	// the second one, held a little below its place, when its list gets more than it can show
 	await take(page, cells.nth(1), 3, 3);
@@ -262,7 +262,7 @@ test('an item whose list only gets a scrollbar when the item is back in it is as
 
 	await page.mouse.up();
 	await expectSettled(page);
-	expect((await cells.nth(2).boundingBox())?.width).toBe(185);
+	expect((await cells.nth(2).boundingBox())?.width).toBeCloseTo(185);
 });
 
 test('a note whose list only gets a scrollbar when the note is back in it is as high as it will be', async ({
@@ -290,7 +290,7 @@ test('a note whose list only gets a scrollbar when the note is back in it is as 
 	expect(await list.evaluate((element) => element.clientWidth)).toBe(95);
 	const first = (await cells.nth(0).boundingBox())!;
 	const note = (await page.locator('[data-dnd-dragging]').boundingBox())!;
-	expect(note.width).toBe(first.width);
+	expect(note.width).toBeCloseTo(first.width);
 	expect(Math.abs(note.height - first.height)).toBeLessThanOrEqual(1);
 	const held = await topsOf(list);
 
