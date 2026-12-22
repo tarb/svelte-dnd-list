@@ -1,9 +1,9 @@
 <script lang="ts">
-    import Scrollable from '../../examples/Scrollable.svelte';
+	import Scrollable from '../../examples/Scrollable.svelte';
 </script>
 
 <svelte:head>
-	<title>Svelte Dnd List - Example</title>
+	<title>Svelte Dnd List - Scrollable Containers Example</title>
 </svelte:head>
 
 <Scrollable />

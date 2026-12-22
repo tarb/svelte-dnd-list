@@ -1,0 +1,15 @@
+# Package managers
+package-lock.json
+
+# Build output
+/docs/
+/dist/
+/build/
+/.svelte-kit/
+
+# Test output
+/test-results/
+/playwright-report/
+
+# Miscellaneous
+/static/

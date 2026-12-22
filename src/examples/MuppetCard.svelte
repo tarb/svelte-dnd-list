@@ -1,28 +1,30 @@
-<svelte:options immutable={true} />
-
 <script lang="ts">
 	import type { Muppet } from './data';
 	import { fly } from 'svelte/transition';
 
-	export let data: Muppet;
-	export let compact: boolean;
-	export let dragging: boolean;
-	export let onRemove: () => void = undefined;
+	interface Props {
+		data: Muppet;
+		compact: boolean;
+		dragging: boolean;
+		onRemove?: () => void;
+	}
+
+	let { data, compact, dragging, onRemove }: Props = $props();
 </script>
 
 <div class="card" class:compact class:dragging>
-	<!-- data-dndhanle enables this as a drag handle, draggable false removes the default html image drage ability -->
-	<img data-dnd-handle draggable="false" src={data?.image} alt={data?.name} />
+	<!-- data-dnd-handle makes the image the handle the card is dragged by -->
+	<img data-dnd-handle draggable="false" src={data.image} alt={data.name} />
 	{#if !compact}
-		<div class="details" transition:fly|local={{ x: -200, y: 0, opacity: 1, duration: 100 }}>
-			<p class="name">{data?.name}</p>
-			<a class="tag" href={`https://twitter.com/${data?.twitter}`}>{`@${data?.twitter}`}</a>
+		<div class="details" transition:fly={{ x: -200, y: 0, opacity: 1, duration: 100 }}>
+			<p class="name">{data.name}</p>
+			<a class="tag" href={`https://twitter.com/${data.twitter}`}>{`@${data.twitter}`}</a>
 
 			<p class="stats">
-				<bold>{Math.floor(data?.followers / 1000)}K</bold> Followers
+				<strong>{Math.floor(data.followers / 1000)}K</strong> Followers
 			</p>
 		</div>
-		<button on:click={onRemove}>
+		<button aria-label="Back to the pool" onclick={onRemove}>
 			<svg height="1em" width="1em" viewBox="-2 -2 50 50" focusable="false" role="presentation">
 				<path
 					fill="currentColor"
@@ -33,11 +35,10 @@
 	{/if}
 </div>
 
-<style lang="scss">
+<style>
 	.card {
 		--shadow-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-		--shadow-2: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-		--shadow-3: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+		--shadow-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
 
 		position: relative;
 		background: #ffffff;
@@ -49,16 +50,12 @@
 		box-shadow: var(--shadow-1);
 	}
 	.dragging {
-		box-shadow: var(--shadow-3);
+		box-shadow: var(--shadow-2);
 	}
 	.compact {
 		border-radius: 50px;
 		width: 95px;
 		height: 95px;
-		box-shadow: var(--shadow-2);
-		button {
-			display: none;
-		}
 	}
 
 	img {
@@ -75,34 +72,32 @@
 		outline: none;
 		background: none;
 		border: none;
-
-		&:hover {
-			opacity: 1;
-			cursor: pointer;
-		}
+	}
+	button:hover {
+		opacity: 1;
+		cursor: pointer;
 	}
 
 	.details {
 		padding: 8px;
-
-		p {
-			margin: 0;
-		}
-		.name {
-			font-weight: 500;
-		}
-		.tag {
-			text-decoration: none;
-			color: #323842;
-			font-size: 12px;
-			&:hover {
-				text-decoration: underline;
-			}
-		}
-		.stats {
-			font-size: 12px;
-			color: #323842;
-			margin-top: 25px;
-		}
+	}
+	.details p {
+		margin: 0;
+	}
+	.details .name {
+		font-weight: 500;
+	}
+	.details .tag {
+		text-decoration: none;
+		color: #323842;
+		font-size: 12px;
+	}
+	.details .tag:hover {
+		text-decoration: underline;
+	}
+	.details .stats {
+		font-size: 12px;
+		color: #323842;
+		margin-top: 25px;
 	}
 </style>

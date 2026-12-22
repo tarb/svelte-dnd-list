@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./C23jH93B.js";var n=class extends e{direction=t.Horizontal;containerClass=`horizontal center`;centered=!0};export{n as t};

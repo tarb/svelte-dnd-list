@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>Svelte Dnd List - Programatic Example</title>
+	<title>Svelte Dnd List - Programmatic Example</title>
 </svelte:head>
 
 <Programatic />

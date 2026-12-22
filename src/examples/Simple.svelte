@@ -1,15 +1,13 @@
-<!-- 
-	This is a very simple example that shows basic dragging and dropping in a veritcal list.
+<!--
+	This is a very simple example that shows basic dragging and dropping in a vertical list.
  -->
-<svelte:options immutable={true} />
-
 <script lang="ts">
-	import DragDropList, { VerticalDropZone, reorder, type DropEvent } from '$lib';
+	import DragDropList, { VerticalDropZone, reorder, type DropEvent } from '#lib';
 
-	let items = [1, 2, 3, 4, 5];
+	let items = $state([1, 2, 3, 4, 5]);
 
-	function onDrop({ detail: { from, to } }: CustomEvent<DropEvent>) {
-		if (!to || from === to) {
+	function onDrop({ from, to }: DropEvent) {
+		if (!to || to === from) {
 			return;
 		}
 
@@ -24,10 +22,11 @@
 	type={VerticalDropZone}
 	itemSize={50}
 	itemCount={items.length}
-	on:drop={onDrop}
-	let:index
+	ondrop={onDrop}
 >
-	<div>{items[index]}</div>
+	{#snippet children({ index })}
+		<div>{items[index]}</div>
+	{/snippet}
 </DragDropList>
 
 <style>

@@ -1,0 +1,1 @@
+function e(e,t,n){let r=e.slice();if(t<0||t>=r.length)return r;let[i]=r.splice(t,1);return r.splice(Math.max(0,n),0,i),r}export{e as t};

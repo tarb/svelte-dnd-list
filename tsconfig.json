@@ -1,13 +1,10 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"allowJs": true,
-		"checkJs": true,
-		"esModuleInterop": true,
-		"forceConsistentCasingInFileNames": true,
-		"resolveJsonModule": true,
-		"skipLibCheck": true,
-		"sourceMap": true,
-		"strict": false
-	}
+		"strict": true,
+		"types": ["$app/types", "node"]
+	},
+	"include": ["src", "tests", "vite.config.ts", "playwright.config.ts", "eslint.config.js"],
+	// checked against the built package instead, by `npm run package`
+	"exclude": ["tests/package"]
 }
